@@ -1,6 +1,6 @@
 ## ParseUI Wiki
 
-- Integrate your app with Facebook SDK
+- [Integrate Login with Facebook in your app](https://github.com/ParsePlatform/ParseUI-iOS/wiki/Integrate-Login-with-Facebook)
 
 ## Learn More
 
