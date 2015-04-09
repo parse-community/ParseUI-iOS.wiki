@@ -63,8 +63,6 @@ If you’ve used the `PFUser` object before, this should look very familiar, exc
         NSLog(@"User logged in through Facebook!");
       }
     }];
- 
-    [_activityIndicator startAnimating]; // Show loading indicator until login is finished
 }
 ```
 
@@ -145,7 +143,7 @@ NSURLRequest *urlRequest = [NSURLRequest requestWithURL:pictureURL];
 
 ## Logout
 
-Logging out a Facebook `PFUser` is no different than logging out a regular `PFUser`. We can statically call logOut on the PFUser object.
+Logging out a Facebook `PFUser` is no different than logging out a regular `PFUser`. We can statically call `logOut` on the `PFUser` object.
 ```
 - (void)_logOut  {
     [PFUser logOut]; // Log out
@@ -169,8 +167,12 @@ In your application you can implement this in `viewWillAppear:` of your main vie
     ...
     if ([PFUser currentUser] && // Check if user is cached
         [PFFacebookUtils isLinkedWithUser:[PFUser currentUser]]) { // Check if user is linked to Facebook
-        // Present the next view controller without animation
-        [self _presentLogInViewController];
+
+        PFLogInViewController *controller = [[PFLogInViewController alloc] init];
+        logInController.fields = (PFLogInFieldsUsernameAndPassword
+                                  | PFLogInFieldsFacebook
+                                  | PFLogInFieldsDismissButton);
+        [self presentViewController:controller animated:YES];
     }
 }
 ```
