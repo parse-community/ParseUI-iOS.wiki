@@ -159,14 +159,14 @@ finally ensuring that a user is automatically logged out if the cached session i
 
 ## Bypassing the Login
 
-After a user logs in, Parse will automatically cache the Facebook and Parse sessions in the currentUser object. We simply need to bypass the login screen if a user is currently cached.
+After a user logs in, Parse will automatically cache the Facebook and Parse sessions in the currentUser object. We simply need to bypass the login screen if a user is currently cached and linked to Facebook via a login.
 In your application you can implement this in `viewWillAppear:` of your main view controller and if the user is not logged in - simpy present the login view controller.
 
 ```objective-c
 - (void)viewWillAppear:(BOOL)animated {
     ...
     if ([PFUser currentUser] && // Check if user is cached
-        [PFFacebookUtils isLinkedWithUser:[PFUser currentUser]]) { // Check if user is linked to Facebook
+        ![PFFacebookUtils isLinkedWithUser:[PFUser currentUser]]) { // Check if user is linked to Facebook
 
         PFLogInViewController *controller = [[PFLogInViewController alloc] init];
         logInController.fields = (PFLogInFieldsUsernameAndPassword
