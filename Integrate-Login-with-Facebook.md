@@ -165,7 +165,7 @@ In your application you can implement this in `viewWillAppear:` of your main vie
 ```objective-c
 - (void)viewWillAppear:(BOOL)animated {
     ...
-    if ([PFUser currentUser] && // Check if user is cached
+    if (![PFUser currentUser] || // Check if user is cached
         ![PFFacebookUtils isLinkedWithUser:[PFUser currentUser]]) { // Check if user is linked to Facebook
 
         PFLogInViewController *controller = [[PFLogInViewController alloc] init];
